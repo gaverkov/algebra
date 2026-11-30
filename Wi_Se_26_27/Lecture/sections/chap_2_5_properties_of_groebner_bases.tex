@@ -1,0 +1,246 @@
+\subsection{Properties of Gröbner Bases}
+
+\textbf{Aim:} being able to calculate the Gröbner Bases for an ideal given by finitely many generators. 
+
+\begin{definition}[title = Definition 2.5.1]
+    \begin{center}
+      \begin{tikzpicture} 
+          % Punkt (0,2)
+          \fill[kGreen] (0,2) circle (2pt) node[above left] {$\beta$};
+          \fill[kGreen] (0,0) circle (2pt) node[below left] {$\alpha \land \beta$};
+          \fill[kGreen] (2,0) circle (2pt) node[below right] {$\alpha$};
+          \fill[kGreen] (2,2) circle (2pt) node[above right] {$\alpha \lor \beta$}; 
+
+          \draw[kGreen] (0,0) -- (0,2) -- (2,2) -- (2,0) -- cycle;
+      \end{tikzpicture}
+    \end{center}
+    For $\alpha = (\alpha_1, \ldots \alpha_n), \beta = (\beta_1, \ldots, \beta_n)$ we introduce the join $\alpha \lor \beta$ and the meet $\alpha \land \beta$ by: 
+    \begin{align*}
+        \alpha \lor \beta &= (\max\{\alpha_1, \beta_1\}, \ldots, \max\{\alpha_n, \beta_n\}) \\ 
+        \alpha \land \beta &= (\min\{\alpha_1, \beta_1\}, \ldots, \min\{\alpha_n, \beta_n\})
+    \end{align*}
+    Note that $x^{\alpha \land \beta}$ is the greatest common divisor of $x^\alpha$ and $x^\beta$ and that $x^{\alpha \lor \beta}$ is the least common multiple of $x^\alpha$ and $x^\beta$. 
+
+    $\mathbb{Z}^n_{\geq 0}$ with $\land$ and $\lor$ is a structure called a \textit{lattice} (Boolean algebra is another example of a lattice).  
+\end{definition}
+
+\begin{minipage}{0.49\textwidth}
+    \begin{center}
+      \begin{tikzpicture}
+        \fill[kGreen] (0,1) circle (2pt) node[below left] {$mdeg(f)$};
+        \fill[kGreen] (1,0) circle (2pt) node[below left] {$mdeg(g)$}; 
+        \fill[kGreen] (1,1) circle (2pt) node[above right] {$mdeg(f) \lor mdeg(g)$}; 
+        
+        \draw[-, kGreen] (0,2) -- (0,1);
+        \draw[-, kGreen] (0,1) -- (1.2,1); 
+
+        \draw[-, kGreen] (1,1.2) -- (1,0);
+        \draw[-, kGreen] (1,0) -- (2.2,0);
+      \end{tikzpicture}
+    \end{center}
+\end{minipage}
+\hspace*{0.2cm}
+\begin{minipage}{0.49\textwidth}
+ \begin{center}
+      \begin{tikzpicture}
+        \fill[kGreen] (0,1) circle (2pt) node[below left] {$\alpha$};
+        \fill[kGreen] (1,0) circle (2pt) node[below left] {$\beta$}; 
+        \fill[kGreen] (1,1) circle (2pt) node[above right] {$\alpha \lor \beta$}; 
+        
+        \draw[-, kGreen] (0,2) -- (0,1);
+        \draw[-, kGreen] (0,1) -- (1.2,1); 
+
+        \draw[-, kGreen] (1,1.2) -- (1,0);
+        \draw[-, kGreen] (1,0) -- (2.2,0);
+      \end{tikzpicture}
+    \end{center}
+\end{minipage}
+
+\begin{definition}[title = Definition 2.5.2]
+    Consider two polynomials $f,g \in k[x_1, \dots, x_n] \backslash \{0\}$ with $LM(f) = x^{\alpha}$ and $LM(g) = x^{\beta}$. We define the \textit{s-polynomial} of $f$ and $g$ by: 
+    \[\textcolor{blue}{S(f,g) = \frac{x^{\alpha \land \beta}}{LT(f)} f - \frac{x^{\alpha \land \beta}}{LT(g)} g }\]   
+
+    The letter \enquote{S} stands for \enquote{syzygy} (a relation between relations).
+\end{definition} 
+
+\begin{center}
+  \textcolor{airforceblue}{\textit{Today seems to be the day of confusion ... I will think until tomorrow about how I can make your life a little better ... I will think about the fun aspect of the course ... maybe a bit of marketing!}}
+\end{center}
+
+\begin{center}
+  \textcolor{gray}{------------------------------------------- 24.11.26 --------------------------------------------} \\[0.3em]
+\end{center}
+\vspace{0.3em}
+
+\begin{example}[title = Example 2.5.2a]
+    \begin{minipage}{0.49\textwidth}
+         \begin{align*}
+        f &= \underline{x^4} + y^4 + 5x -20, mdeg(f) = (4,0) \\
+        g &= \underline{x \cdot y^2} -x -1, mdeg(g) = (1,2) \\
+        I &= \langle f, g \rangle \subseteq 
+        \end{align*} 
+        We use graded lex order. \\[0.3em]
+        Calculate the S-polynomial of $f$ and $g$
+    \end{minipage}
+    \hspace*{0.2cm}
+    \begin{minipage}{0.49\textwidth}
+      \begin{center}
+        \begin{tikzpicture} 
+
+           % Achsen
+          \draw[->, thick] (0,0) -- (5.4,0);
+          \draw[->, thick] (0,0) -- (0,3.4);
+        
+          % Beschriftung der Achsen
+          \foreach \i in {0,...,5} {
+            \draw (\i,0.08) -- (\i,-0.08) node[below] {\i};
+            }
+            
+            \foreach \i in {0,...,3} {
+              \draw (0.08,\i) -- (-0.08,\i) node[left] {\i};
+            }
+
+            \fill[kGreen] (1,2) circle (2pt) node[above right] {$mdeg(g)$};
+            \fill[blue] (4,0) circle (2pt) node[above right] {$mdeg(f)$};
+        \end{tikzpicture}
+      \end{center}
+    \end{minipage}
+
+%     % TOdo:9 Sage Math Code + ggfls Plot
+
+\end{example}
+
+\clearpage
+
+\begin{example}[title = Example 2.5.2a (continued)]
+  \begin{minipage}{0.49\textwidth}
+      \begin{align*}
+        S(f, g) &= \frac{(x,y)^{(4,0) \lor (1,2)}}{x^4} \cdot f - \frac{(x,y)^{(4,0) \lor (1,2)}}{x \cdot y^2} \cdot g \\
+                &= \frac{x^4 \cdot y^2}{x^4} \cdot f - \frac{x^4 \cdot y^2}{x \cdot y^2} \cdot g \\
+                &= y^2 \cdot f - x^3 \cdot g \\
+                &= y^6 + x^4 + x^3 + 5xy^2 - 20y^2
+      \end{align*}
+  \end{minipage}
+  \hspace*{0.2cm}
+  \begin{minipage}{0.49\textwidth}
+      \begin{center}
+        \begin{tikzpicture} 
+
+          \fill[blue!10] (4,0) -- (6.4,0) -- (6.4,6.4) --(4,6.4) -- cycle;
+          \fill[kGreen!10] (1,2) -- (4, 2) -- (4,6.4) --(1,6.4) -- cycle;
+          \fill[red!10] (0,6) -- (1, 6) -- (1,6.4) --(0,6.4) -- cycle;
+
+           % Achsen
+          \draw[->, thick] (0,0) -- (6.4,0);
+          \draw[->, thick] (0,0) -- (0,6.4);
+        
+          % Beschriftung der Achsen
+          \foreach \i in {0,...,6} {
+            \draw (\i,0.08) -- (\i,-0.08) node[below] {\i};
+            \draw (0.08,\i) -- (-0.08,\i) node[left] {\i};
+            }
+          
+            \fill[kGreen] (1,2) circle (2pt) node[above right] {$mdeg(g)$};
+            \fill[blue] (4,0) circle (2pt) node[above right] {$mdeg(f)$};
+            \fill[red] (0,6) circle (2pt) node[above right] {$mdeg(S(f,g))$};
+        \end{tikzpicture}
+      \end{center}
+  \end{minipage}
+  
+\end{example}
+
+\begin{remark}[title = Remark 2.5.3]
+  Note that $S(cf, dg) = S(f, g)$ when $c, d \in k \backslash \{0\}$ and $S (x^{\gamma} f, x^{\gamma} g) = x^{\gamma} \cdot S(f,g)$. 
+
+  Furthermore, by construction $mdeg (S(f,g)) \prec mdeg(f) \lor mdeg(g)$ 
+
+  In the example above, $(0,6) \prec (4,0) \lor (2,1)$. 
+\end{remark} 
+
+\begin{lemma}[title = Lemma 2.5.4]
+    Assume that $f_1, \ldots, f_s \in k[x_1, \dots, x_n] \backslash \{0\}$ all have the same multidegree $\delta \in \mathbb{Z}^n_{\geq 0}$ and assume that 
+    $f \in lin_k(f_1, \ldots, f_s)$ with $mdeg(f) \prec \delta$. Then $f \in lin_k(S(fi, f_j) \mid 1\leq i < j \leq s)$. \\
+
+    % lin_k(f1, ..., f_s) = \{\sum_{i - 1}^{s} c_i f_i\mid c_i \in k\} the k-linear hull of f1, ..., f_s.
+
+    \paragraph{Proof:} Without loss of generality let $LC(f_i) = 1$ for all $i = 1, \ldots, s$ (Rescaling $f_i$ doesn't change the assumtion and doesn't change the S-polynomials in the assertion). 
+    Because $mdeg(F_i) =  mdeg(f_j) = \delta$, we have $S(fi, f_j) = f_i - f_j$. We have \[\underbrace{f}_{mdeg < \delta} = \underbrace{c_1}_{\in k} \cdot \underbrace{f_1}_{mdeg = \delta} + \cdots + \underbrace{c_s}_{\in k} \cdot \underbrace{f_s}_{mdeg = \delta}\] 
+    for some  $c_1, \ldots, c_s \in k$, which implies that $c_1 + c_2 + \ldots + c_s = 0 $ (by comparing the coefficients for the monomial $x^{\delta}$). 
+
+    \[\Rightarrow \quad c_1 \cdot f_1  + \cdots + c_s \cdot f_s - (c_1 + \cdots + c_s) \cdot f_1  = c_1\underbrace{(f_1 - f_1)}_{= 0} + c_2\underbrace{(f_2 - f_1)}_{S(f_2, f_1)} + \cdots + c_s\underbrace{(f_s - f_1)}_{S(f_s, f_1)}\]
+
+      \begin{flushright}
+        $\Box $
+      \end{flushright}
+\end{lemma} 
+
+The following is the backbone of the algorithm for the construction of Gröbner bases. 
+
+\begin{theorem}[title = Theorem 2.5.5 (S-Pair Criterion)]
+  % this is remarkable! highlight it a bit more!  
+
+  Let $I = \langle g_1, \ldots, g_s \rangle$ with $g_1, \ldots, g_s \in k[x_1, \dots, x_n] \backslash \{0\}$. Then the following conditions are equivalent: 
+  \begin{itemize}
+    \item[(i)] $g_1, \ldots, g_s$ is a Gröbner basis of $I$. 
+    \item[(ii)] For every choice of $1 \leq i < j \leq s$ the remainder of the division of $S(g_i, g_j)$ by $g_1, \ldots, g_s$ is equal to 0.   
+  \end{itemize} 
+  % if we were always at the worst case senario in our life, we would be dead..  
+  \begin{center}
+    \textcolor{airforceblue}{\textit{If we were always in the worst case scenario in our life, we would be dead.}}
+  \end{center}
+\end{theorem} 
+
+\clearpage 
+
+\begin{theorem}[title = Theorem 2.5.5 (S-Pair Criterion) continued]
+  \paragraph{Proof:} \ \\
+  $(i) \Rightarrow (ii):$
+  \begin{addmargin}[0.5cm]{0cm}
+        Since $S(g_i, g_j)$ belongs to $I$ we know that the long division of $S(g_i, g_j)$ by $g_1, \ldots, g_s$ will give remainder 0 (see proof of Hilbert Basis Theorem). 
+  \end{addmargin}
+  $(ii) \Rightarrow (i)$:
+  \begin{addmargin}[0.5cm]{0cm}
+    Assume (ii) is satisfied. We need to check that the leading terms of $g_1, \ldots, g_s$ generate the initial ideal. Consider $f \in I \backslash \{0\}$ . We verify 
+    that $LT(f) \in \langle LT(g_1), \ldots, LT(g_s) \rangle$.  
+
+    As $f \in I =  \langle g_1, \ldots, g_s \rangle$, there is a representation $f = \sum_{i=1}^{s} h_i \cdot g_i$ with $h_i \in k[x_1, \dots, x_n]$. Let $\delta = \max\{mdef(h_i \cdot g_i) \mid i = 1, \ldots, s\}$
+    with the max with respect to the monomial order $\succ$. We choose a representation of $f$, for which $\delta$ is smallest (w.r.t our monomial order).  
+    We claim that $mdeg(f) = \delta$ in this case. We argue by contradiction. \\[0.3em]
+    Assume the contrary: $mdeg(f) \prec \delta$. We seperate terms $h_i \cdot g_i$ into two groups: those with $mdeg = \delta$ and the remaining with $mdeg \prec \delta$.  
+    \[K = \{i = 1, \ldots, s \mid mdeg(h_i \cdot g_i) = \delta\} \text{ and } L = \{i = 1, \ldots, s \mid mdeg(h_i \cdot g_i) \prec \delta\} \] 
+    \[\underbrace{f}_{mdeg \prec \delta} = \sum_{i \in K} h_i \cdot g_i + \sum_{i \in L} h_i \cdot g_i = \underbrace{\sum_{i \in K} (h_i - LT(h_i)) \cdot g_i + \sum_{i \in L}h_i \cdot g_i }_{mdeg \prec \delta}+ \underbrace{\sum_{i \in K}LT(h_i) \cdot g_i}_{mdeg = \delta}\]
+
+    From this representation we see that $mdeg(LT(h_i) g_i) = \delta$ for $i \in K$ but \[mdeg(\sum_{i \in K}LT(h_i) \cdot g_i) = \delta\]
+    So, by the previous Lemma 2.5.4, we have 
+    \[\sum_{i \in K} LT(h_i) \cdot g_i = \sum_{l, m \in K} c_{l, m} \cdot S(LT(h_l)) \cdot g_l, LT(h_m) \cdot g_m\] 
+    with $c_{l, m} \in k$. 
+
+    For the $S$-polynomial we have:  
+    \begin{align*}
+        S(LT(h_l) \cdot g_l, LT(h_m) \cdot g_m) &= S(x^{mdeg(h_l)} \cdot g_l, x^{mdeg(h_m)} \cdot g_m) \\
+        &= \frac{x^{\delta}}{x^{mdeg(h_l)} \cdot LT(g_l)} \cdot x^{mdeg(h_l)} \cdot g_l - \frac{x^{\delta}}{x^{mdeg(h_m)} \cdot LT(g_m)}  \cdot x^{mdeg(h_m)}\cdot g_m  \\
+        &= \frac{x^{\delta}}{LT(g_l)} \cdot g_l - \frac{x^{\delta}}{LT(g_m)} \cdot g_m \\ 
+        &= x^{\delta -(mdeg(g_l) \land mdeg(g_m))} \cdot S(g_l, g_m).
+    \end{align*} 
+    
+    By (ii), the remainder of the division of $S(g_l, g_m)$ by $g_1, \ldots, g_s$ is 0. So, $S(g_l, g_m) = \displaystyle{\sum_{t=1}^{s}} a_{l, m, t} \cdot g_t$ with $mdeg(a_{l, m, t} \cdot g_t) \preccurlyeq mdeg(S(g_l, g_m))$ 
+
+    $\displaystyle{\Rightarrow f = \sum_{l, m \in K} \sum_{t=1}^{s} c_{l, m} \cdot x^{\delta - mdeg(g_l) \land mdeg(g_m)} \cdot a_{l, m, t} \cdot g_t + \sum_{i \in K} (h_i - LT(h_i)) \cdot g_i + \sum_{i \in L} h_i \cdot g_i}$
+    
+    We arrive at a representation of $f$ with new terms that all have $mdeg \prec \delta$, which is a contradiction.
+  \end{addmargin}
+
+    \begin{flushright}
+      $\Box $
+    \end{flushright}
+\end{theorem}  
+
+\begin{center}
+  \textcolor{gray}{------------------------------------------- 30.11.26 --------------------------------------------} \\[0.3em]
+\end{center}
+\vspace{0.3em} 
+
+\textcolor{red}{Reminder:} $f_1, \ldots, f_s$ form a Gröbner basis of $\langle f_1, \ldots, f_s \rangle$ $\Leftrightarrow \quad Rem(S(f_i, f_j), f_1, \ldots, f_s) = 0$ for all $1 \leq i < \leq j \leq s$. \\ 
+$\Rightarrow$ S-Pair Criterion
+
+

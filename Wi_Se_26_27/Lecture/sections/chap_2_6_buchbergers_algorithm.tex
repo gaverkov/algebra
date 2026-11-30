@@ -1,0 +1,201 @@
+\subsection{Buchberger's Algorithm} 
+
+% % Buchberger kurze Einführung zu ihm in Linz 
+
+\begin{theorem}[title = Theorem 2.6.1]
+  There is an algorithm that constructs a Gröbner Basis of $I = \langle f_1, \ldots, f_s \rangle$ for given generators $f_1, \ldots, f_s \in k[x_1, \dots, x_n]$ 
+  of an ideal $I \subseteq k[x_1, \dots, x_n]$. 
+
+  \paragraph{Proof:}  The S-pair criterion suggest that the following must work:  
+  \begin{itemize}
+    \item Expand the list of generators with all non-zero remainders $Rem(S(f_i, f_j), f_1, \ldots, f_s)$ iteratively.  
+    \item Terminate as soon as all the remainders are zero.
+  \end{itemize} 
+
+  \begin{algorithm}[title = Buchberger Update]
+%   Buchberger_Update(g_1, ..., g_m): 
+  \textbf{Assumption:} $g_1, \ldots, g_m \in k[x_1, \dots, x_n] \backslash \{0 \}$ 
+\begin{lstpseudo}  
+Buchberger_Update(g_1, ..., g_m): 
+  result := []
+  for all 1 <= i < j <= m: 
+    r := Rem(S(g_i, g_j), g_1, ..., g_m) 
+    
+    if r != 0: 
+      result := result + [r]
+    end if 
+  end for 
+  return result
+\end{lstpseudo}
+  \end{algorithm}
+
+\begin{algorithm}[title = Gröbner Basis]
+  \textbf{Assumption:} $f_1, \ldots, f_s \in k[x_1, \dots, x_n] \backslash \{0 \}$  \\
+  \textbf{Result:} a Gröbner basis of $I = \langle f_1, \ldots, f_s \rangle$  
+\begin{lstpseudo}
+Groebner_Basis(f_1, ...,f_s)
+  result := [f_1, ..., f_s]   % result under construction
+  new_pols := Buchberger_Update(result) 
+    
+  while new_pols != []:
+      Extend result with new_pols
+      new_pols := Buchberger_Update(result) 
+  end while
+    
+  return result 
+\end{lstpseudo}
+\end{algorithm}
+
+By the S-pair criterion, if Gröbner\_Basis(f\_1, \dots, f\_s) terminates, it produces a Gröbner basis of $I = \langle f_1, \ldots, f_s \rangle$. 
+In each iteration the ideal of result is the ideal $I$, because whenever $g_1, \ldots, g_m \in I$, the polynomial $r = Rem(S(g_i, g_j), g_1, \ldots, g_m)$
+also belongs to $I \quad (1 \leq i < j \leq m)$, see line 4 of Buchberger\_Update. 
+This is the invariant of our algorithm (result grows, but the ideal of reslt doesn't grow in Groebner\_Bases). \\[0.3em]
+If remains to clarify why the algorihm terminates. To clarify this, we track the monomial ideal of the leading terms of result: result $= [g_1, ..., g_m]$ determines the monomial ideal $\langle LT(g_1), \ldots, LT(g_m) \rangle$.  \\[0.2em]
+
+\begin{minipage}{0.49\textwidth}
+    By the properties of the long division of the multivariate polynomials, whenever a non-zero remainder $r$ is calculated in line 4 of Buchberger\_Update,  
+    one has $LT(r) \notin \langle LT(g_1), \ldots, LT(g_m) \rangle$. That means, with each round of updates of result $= [g_1, \ldots, g_m]$, the monomial ideal 
+    $\langle LT(g_1), \ldots, LT(g_m) \rangle$ will grow. If $J_t$ is the monmial ideal in round $t \in \mathbb{Z}^n_{\geq 0}$, we have a strictly 
+    increasing sequence $J_0 \subsetneq J_1 \subsetneq J_2 \subsetneq \ldots$. 
+    
+  \end{minipage}
+  \hspace*{0.2cm}
+  \begin{minipage}{0.49\textwidth}
+    \begin{center}
+      \begin{tikzpicture}
+        \fill[red] (0,4) circle (2pt) node[above right] {newcomer $mdeg(r)$}; 
+        \fill[kGreen] (1,3) circle (2pt) node[above right] {$mdeg(g_1)$};
+        \fill[kGreen] (2,2) circle (2pt) node[above right] {$mdeg(g_2)$};
+        \fill[kGreen] (3,1) circle (2pt) node[above right] {$mdeg(g_n)$}; 
+        
+        \draw[-, red] (0,4.5) -- (0,4) -- (1,4);X
+        \draw[-, kGreen] (1,4) -- (1,3) -- (2,3) -- (2,2) -- (3,2) -- (3,1) -- (4,1);
+      \end{tikzpicture}
+    \end{center}
+  \end{minipage}
+  By the ascending chain condition (ACC, 2.4.7), this nested sequence can not grow infinitely. So, the algorithm will terminate.  
+% % "let me tell you a story in pictures: "
+% TODO: 2 + 3
+    \begin{flushright}
+      $\Box $
+    \end{flushright}
+\end{theorem}
+
+\begin{example}[title = Example 2.6.2]
+    Polynomials can be multiplied with non-zero constants without changing any ideals in question. We will do this to have \enquote{nice coefficients} (e.g., no denominators). 
+    We will optimize as follows: 
+    \begin{itemize}
+      \item[$\rightarrow$] If dropping a polynomial $f_i$ changes neither $\langle f_1, \ldots, f_s \rangle$ nor $\langle LT(f_1), \ldots, LT(f_s) \rangle$, we will drop it. 
+    \end{itemize} 
+    We fix the order deglex in the ring $\mathbb{Q}[x,y]$. \\[0.3em]
+    \textbf{Task}: Calculate a Gröbner basis if $I  =\langle f_1, f_2 \rangle$ with 
+    \begin{align*} 
+        f_1 &= \textcolor{kGreen}{x^3} - 2xy \\
+        f_2 &= \textcolor{kGreen}{x^2y} - 2y^2 + x
+    \end{align*} 
+    \begin{enumerate}
+      \item Iteration:  \\ 
+      \begin{minipage}{0.49\textwidth}
+          \begin{align*}
+            S(f_1, f_2) &= y \cdot f_1 - x \cdot f_2 \\
+                        &= (x^3y - 2xy^2) - (x^3y - 2xy^2 + x^2) \\
+                        &= -x^2  \quad \Rightarrow x^2
+          \end{align*}
+          \[Rem(-S(f_1, f_2), f_1, f_2) = Rem (x^2, f_1, f_2) = x^2 =: \textcolor{red}{f_3}\]
+          $\Rightarrow \langle f_1, f_2 \rangle = \langle f_1, f_2, f_3 \rangle \quad$ (ideal didn't change!!!) 
+      \end{minipage}
+      \hspace*{0.2cm}
+      \begin{minipage}{0.49\textwidth}
+        \begin{center}
+            \begin{tikzpicture}[scale = 0.8] 
+
+                \fill[kGreen!10] (3,2) -- (3,4) -- (4.5,4) -- (4.5,1) -- (4,1) -- (4,2) -- cycle;  
+                \fill[red!10] (3,1) -- (3,2) -- (4,2) -- (4,1) -- cycle;
+                \foreach \i in {1,...,4} {
+                  \foreach \j in {1,...,4} {
+                    \node[draw, circle, minimum size=0.5cm] (a) at (\i,\j) {};
+                  }
+                } 
+                    
+                \foreach \i in {0,..., 3}{
+                  \node at (\i +1, 0) [below] {$\i$};
+                  \node at (0, \i +1) [left] {$\i$};
+                }
+                
+                \node[draw, circle, minimum size=0.5cm, kGreen] (a) at (4,1) {1}; 
+                \node[draw, circle, minimum size=0.5cm, kGreen] (a) at (3,2) {2}; 
+                \node[draw, circle, minimum size=0.5cm, red] (a) at (3,1) {3}; 
+
+                \node at (3.7, 3.5) {\textcolor{kGreen}{Start}}; 
+                \node at (3.5, 1.5) {\textcolor{red}{1}}; 
+            \end{tikzpicture}
+        \end{center}
+      \end{minipage}
+
+      $\Rightarrow \langle LT(f_1), LT(f_2) \rangle = \langle x^3, x^2y \rangle \subsetneq \langle x^3, x^2y, x^2 \rangle = \langle LT(f_1), LT(f_2), LT(f_3) \rangle$ \\
+      \textcolor{airforceblue}{\textit{The leading term ideal has grown!!! PROGRESS!!! }} \\
+
+      \item Iteration: \\
+      
+      \begin{minipage}{0.49\textwidth}
+          \begin{align*}
+            S(f_1, f_2) &= -x^2 \\
+            S(f_1, f_3) &= f_1 - x \cdot f_3 \\
+                        &= x^3 - 2xy - x^3 = -2xy \\
+            S(f_2, f_3) &= f_2 - y \cdot f_3 \\
+                        &= x^2y - 2y^2 + x - x^2y = -2y^2 + x
+          \end{align*}
+          \begin{align*}
+            Rem(-S(f_1, f_2), f_1, f_2, f_3) &=  0 \\
+            Rem(-\frac{1}{2}, S(f_1, f_3), f_1, f_2, f_3) &= xy =: \textcolor{blue}{f_4} \\ 
+            Rem(S(f_2, f_3), f_1, f_2, f_3) &=  -2y^2 + x =: \textcolor{blue}{f_5}
+          \end{align*}
+      \end{minipage}
+      \hspace*{0.2cm}
+      \begin{minipage}{0.49\textwidth}
+        \begin{center}
+            \begin{tikzpicture}[scale = 0.8] 
+                \fill[kGreen!10] (3,2) -- (3,4) -- (4.5,4) -- (4.5,1) -- (4,1) -- (4,2) -- cycle;  
+                \fill[red!10] (3,1) -- (3,2) -- (4,2) -- (4,1) -- cycle; 
+                \fill[blue!10] (1,4) -- (3,4) -- (3,2) -- (2,2) -- (2,3) -- (1,3) -- cycle;
+                \foreach \i in {1,...,4} {
+                  \foreach \j in {1,...,4} {
+                    \node[draw, circle, minimum size=0.5cm] (a) at (\i,\j) {};
+                  }
+                } 
+                    
+                \foreach \i in {0,..., 3}{
+                  \node at (\i +1, 0) [below] {$\i$};
+                  \node at (0, \i +1) [left] {$\i$};
+                }
+                
+                \node[draw, circle, minimum size=0.5cm, kGreen] (a) at (4,1) {1}; 
+                \node[draw, circle, minimum size=0.5cm, kGreen] (a) at (3,2) {2}; 
+                \node[draw, circle, minimum size=0.5cm, red] (a) at (3,1) {3}; 
+                \node[draw, circle, minimum size=0.5cm, blue] (a) at (2,2) {4}; 
+                \node[draw, circle, minimum size=0.5cm, blue] (a) at (1,3) {5}; 
+
+                \node at (3.7, 3.5) {\textcolor{kGreen}{Start}}; 
+                \node at (3.5, 1.5) {\textcolor{red}{1}}; 
+                \node at (1.5, 3.5) {\textcolor{blue}{2}}; 
+            \end{tikzpicture}
+        \end{center}
+      \end{minipage}\ \\
+
+      \item Iteration: \\
+      \textit{\textcolor{airforceblue}{Joseph Stalin once said: \enquote{There is a problem if there is a person. If there is no person, there is no problem.} ... so, ... There is a problem if there is a polynomial.}}
+      \begin{align*}
+        S(f_1, f_2) &= x^2 \quad &\Rightarrow Rem(S(f_1, f_2), f_1, \ldots , f_5) &= 0 \\ 
+        S(f_1, f_3) &= xy \quad &\Rightarrow Rem(S(f_1, f_3), f_1, \ldots , f_5) &= 0 \\ 
+        S(f_1, f_4) &= y \cdot f_1 - x^2 \cdot f_4 = -2xy^2 \quad &\Rightarrow Rem(S(f_1, f_4), f_1, \ldots , f_5) &= 0  \\ 
+        S(f_1, f_5) &= 2y^2 \cdot f_1 - x^3 \cdot f_5 = \ldots \quad &\Rightarrow Rem(S(f_1, f_5), f_1, \ldots , f_5) &= \ldots \\[0.4em]
+        S(f_2, f_3) &= \ldots = \ldots \quad &\Rightarrow Rem(S(f_2, f_3), f_1, \ldots , f_5) &= \ldots \\
+        S(f_2, f_4) &= \ldots = \ldots \quad &\Rightarrow Rem(S(f_2, f_4), f_1, \ldots , f_5) &= \ldots \\
+        S(f_2, f_5) &= \ldots = \ldots \quad &\Rightarrow Rem(S(f_2, f_5), f_1, \ldots , f_5) &= \ldots \\[0.4em]
+        S(f_3, f_4) &= \ldots = \ldots \quad &\Rightarrow Rem(S(f_3, f_4), f_1, \ldots , f_5) &= \ldots \\
+        S(f_3, f_5) &= \ldots = \ldots \quad &\Rightarrow Rem(S(f_3, f_5), f_1, \ldots , f_5) &= \ldots \\[0.4em]
+        S(f_4, f_5) &= \ldots = \ldots \quad &\Rightarrow Rem(S(f_4, f_5), f_1, \ldots , f_5) &= \ldots 
+      \end{align*}
+    \end{enumerate}    
+    
+\end{example}

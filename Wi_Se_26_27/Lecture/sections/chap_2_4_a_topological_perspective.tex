@@ -1,0 +1,174 @@
+
+
+\subsection*{2.4.a Topological Perspective}
+\addcontentsline{toc}{subsection}{2.4.a Topological Perspective}
+\begin{center}
+  \textcolor{airforceblue}{LET'S HAVE A TOPOLOGICAL PERSPECTIVE ON THE ABOVE RESULT.} \\
+  \textcolor{airforceblue}{(SORT OF ANALYSIS FOR ALGEBRA) }
+\end{center} 
+
+\begin{definition}[title = Definition 2.4.10]
+    A topological space is a set $X$ together with a family $\tau$ of subsets of $X$ that satisfies the following properties: 
+    \begin{itemize}
+      \item[(a)] $\emptyset, X \in \tau$ 
+      \item[(b)] For every indexed famiy $(G_i)_{i  \in I}$ of set from $I$ (finite or infinite) one has $\bigcup_{i \in I} G \in \tau$. 
+      \item[(c)] For every choice of finitely many $G_1, \ldots, G_m \in \tau$ one has $G_1 \cap \ldots \cap G_m \in \tau$.
+    \end{itemize}
+    Sets $G \in I$ are called open and their complements $X \backslash G$ are called closed. \\
+
+    \begin{flushright} 
+      \footnotesize
+      \textcolor{gray}{(family = set of subsets)}
+      \normalsize
+    \end{flushright}
+\end{definition} 
+
+% \begin{example}[title = Example 2.4.11 (Euclidean Topology on $\mathbb{R}^n$ and $\mathbb{C}^n$)]
+%     We declare a set $U \subseteq \mathbb{R}^n$ to be open if around every  point $a \in G$ there exists a ball contained in $G$. 
+%     \[\forall a \in G exists \epsilon \in \mathbb{R}_{> 0} \forall p \in G: ||a -p|| < \epsilon \Rightarrow p \in G\]
+%     The respective family $\tau_{Eucl}$ of open sets in $\mathbb{R}^n$ is the Euclidean topology of $\mathbb{R}^n$. 
+
+%     For $\mathbb{C}^n$, the same.
+% \end{example}
+
+\hspace*{0.5cm}\textit{\textcolor{airforceblue}{The plan for the next weeks is to safe the world ... as usual.}}
+% % the plan for the next weeks is to safe the world.. as usual.
+
+\begin{center}
+  \textcolor{gray}{------------------------------------------- 23.11.26 --------------------------------------------} \\[0.3em]
+\end{center}
+\vspace{0.3em}
+
+
+A path from the Hilbert Basis Theorem to topology. 
+
+\begin{example}[title = Example 2.4.11 (Euclidean Topology)]
+    The Euclidean topology an $\mathbb{R}^n$ is the topology $\tau_{Eucl}$ where a set $U \subseteq \mathbb{R}^n$ is defined to be open if for every $a \in U$ there exists an 
+    $\epsilon \in \mathbb{R}_{\leq 0}$ such that  for all $p \in \mathbb{R}^n$ satisfying $||a - p|| < \epsilon$ , one has $p \in U$. One can define the Euclidean topology on 
+    $\mathbb{C}^n$ the same way. This is the standard topology in Analysis. 
+\end{example}
+
+\clearpage
+
+\begin{remark}[title = Remark 2.4.12 (Zariski Topology)]
+    The standard topology of Algebraic Geometry is the Zariski topology. A subset of $k^n$ is called \textit{Zariski closed} if it is a variety. 
+
+    Both $\emptyset$ and $k^n$ are varieties. Union of \underline{finitely} many varieties is a variety (we discussed it in chapter 1). Intersection of \underline{any} number of varieties 
+    is also a variety (by 2.4.9). The family of all varieties in $k^n$ satisfies the properties of the system of closed sets of a topological space.
+
+    A set is called \textit{Zariski open} if it has the form $k^n \backslash V$ where $V$ is a variety. The set $\tau_{Zar}$ of all Zariski open sets in $k^n$ is a topology on $k^n$, 
+    called the Zariski topology.  
+
+    For $k^n = \mathbb{R}^n$ and $k^n = \mathbb{C}^n$ one has $\tau_{Zar} \subsetneq \tau_{Eucl}$ 
+\end{remark}  
+
+\begin{definition}[title = Definition 2.4.13]
+    Let $(X, \tau)$ be a topological space. The \textit{topological closure} of $A \subseteq X$ with respect to $\tau$ is the intersection of all $\tau$-closed sets that contain 
+    $A$ as a subset: 
+    \[\overline{A}^{\tau} = \bigcap_{\text{closed w.r.t} \tau} C\]
+\end{definition}
+ 
+\begin{example}[title = Example 2.4.14]
+    We denote by $\overline{A}^{Eucl}$ and $\overline{A}^{Zar}$ the closure with respect to Euclidean/Zariski topology. 
+    
+    For example: 
+    
+    \begin{center}
+      \begin{tikzpicture}
+          \draw[->] (-1.5,0) -- (1.5,0) node[right] {$x$};
+          \draw[->] (0,-0.25) -- (0,2) node[above] {$y$}; 
+
+          \draw[domain=-1.25:1.25,smooth,variable=\x,magenta] plot ({\x},{\x*\x});
+          \draw[domain=-1:1,smooth,variable=\x,kGreen, thick] plot ({\x},{\x*\x});
+      \end{tikzpicture}
+    \end{center}
+
+      $A = \{(a, a^2)\mid -1 \leq a \leq 1\}$
+
+      \begin{align*}
+        \overline{A}^{Eucl} &= A, \text{because $A$ is closed in } \tau_{Eucl} \\
+        \overline{A}^{Zar}  &= V(I(A)) \\
+                            &= \{(a_1, a_2) \in \mathbb{R}^2 \mid \text{ whenever } f \in k[x,y] \text{ vanishes on } A \text{, it also vanishes on} (a_1, s_2)\} \\
+                            &= V_{\mathbb{R}}(y - x^2) \quad \Leftarrow \quad \text{Why?}
+      \end{align*} 
+
+    Let's have another set: $B = \{(a, |a|) \mid a \in \mathbb{R}\}$  
+    \begin{center}
+        \begin{tikzpicture}
+            \draw[->] (-1.5,0) -- (1.5,0) node[right] {$x$};
+            \draw[->] (0,-0.5) -- (0,1.75) node[above] {$y$}; 
+
+            \draw[domain=-0.5:0.5,smooth,variable=\x,magenta] plot ({\x},{-abs(\x)});
+            \draw[domain=-1:1,smooth,variable=\x,kGreen, thick] plot ({\x},{abs(\x)});
+        \end{tikzpicture}
+    \end{center}
+
+    \begin{align*} 
+      \overline{B}^{Eucl} &= B \\
+      \overline{B}^{Zar} &= V(I(B)) = V(x-y) \cup V(x +y) = V(x^2-y^2)
+    \end{align*}
+\end{example} 
+
+\begin{definition}[title = Definition 2.4.15]
+    Let $(X, \tau)$ and $(Y, \sigma)$ be topological spaces. Then a function $F: X \to Y$ is called \textit{continuous} w.r.t the topologies $\tau$ and $\sigma$ if for every $U \in \sigma$ one has 
+    $F^{-1}(U) \in \tau$.
+ \end{definition} 
+
+ \begin{remark}[title = Remark 2.4.16]
+    Equivalently, we define continuity by the condition that the preimage of every closed set is closed (in the respective topologies).
+ \end{remark}
+
+ \begin{proposition}[title = Proposition 2.4.17]
+   Consider a polynomial map $F: k^n \to k^m$ given by $F(a) = (f_1(a), \ldots, f_m(a))$ where $f_1, \ldots, f_m \in k[x_1, \dots, x_n]$. 
+   Then $F$ is continuous w.r.t the Zariski topologies on $k^n$ and $k^m$.
+
+   \paragraph{Proof:} It suffices to show, that the preimage of a variety is a variety. 
+
+   So, consider a variety $W = V(g_1, \ldots g_s)$ with $g_1, \ldots, g_s \in k[y_1, \dots, y_m]$. 
+
+   \begin{align*}
+   \Rightarrow \quad F^{-1}(W) = \{a \in k^n \mid F(a) \in W\} &= \{a \in k^n \mid (f_1(a), \ldots, f_m(a)) \in W\} \\ 
+    & = \{a \in k^n \mid g_i(f_1(a), \ldots, f_m(a)) = 0, \forall i = 1, \ldots, s\} \\
+    & = V(g_i(f_1(x_1, \ldots, x_n), \ldots, f_m(x_1, \ldots, x_n)) \mid i = 1, \ldots, s)
+   \end{align*}
+
+     \begin{flushright}
+       $\Box $
+     \end{flushright}
+ \end{proposition} 
+
+ \begin{center}
+ \hspace*{0.5cm}\textcolor{airforceblue}{\textit{Some of you look really puzzled ... so let's do a psychoanalysis ... tell me about your problems.}} \\ [0.3em]
+ % some of you look realy puzzled... so lets do a psycho analysis.. tell me about you problems  
+ \textcolor{airforceblue}{\textit{a few moments later ...}}\\[0.3em] 
+ \textcolor{airforceblue}{\textit{So what happens here: Someone tells a strory and they know what happens in the future ... but the listeners don't ... that's probably the source of confusion.} }
+ %  what happens: someone that tells a story, knows what happens in the future.. but the listeners don't...that's probably the source of confusion
+ \end{center}
+
+\begin{remark}[title = Remark 2.4.18 (to clear the confusion)]
+    The image of a variety on a polynomial map is not always a variety (in particular a coordinate projection is not always a variety). 
+    
+    \begin{center}
+      \begin{tikzpicture}
+          \draw[->] (-3,0) -- (3,0) node[right] {$x$};
+          \draw[->] (0,-1.75) -- (0,1.75) node[above] {$y$}; 
+
+          \draw[domain=0.6:2.5,smooth,variable=\x,magenta] plot ({\x},{1/\x});
+          \draw[domain=-2.5:-0.6, smooth,variable=\x,magenta] plot ({\x},{1/\x}); 
+
+          \draw[->, magenta] (1, 1) -- (1,0);
+          \draw[->, magenta] (-1, -1) -- (-1,0); 
+
+          \draw[->, magenta] (1.5, 0.667) -- (1.5,0);
+          \draw[->, magenta] (-1.5, -0.667) -- (-1.5,0); 
+
+          \draw[->, magenta] (2, 0.5) -- (2,0);
+          \draw[->, magenta] (-2, -0.5) -- (-2,0); 
+
+          \draw[-, kGreen, thick] (-3,0) -- (-0.2, 0);
+          \draw[-, kGreen, thick] (0.2,0) -- (3, 0);
+      \end{tikzpicture}
+    \end{center}
+    Projection of $V(x \cdot y-1)$ onto the $x$-coordinate is $k \backslash \{0\}$ (not a variety). \\[0.3em] 
+    So, when in algebraic geometry, the task of the determination of the image is formulated. One asks about the \underline{Zariski closure} of the image. 
+\end{remark} 
